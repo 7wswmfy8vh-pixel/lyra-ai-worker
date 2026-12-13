@@ -1,0 +1,28 @@
+LYRA AI CONNECTION – GEMINI + CLOUDFLARE WORKER
+
+Important: the website is static HTML. Do NOT paste a Gemini API key into index.html, DropHTML, or the Lyra AI connection field. Browser-side API keys can be copied by anyone who opens the website.
+
+This package includes lyra-ai-worker.js, a small secure proxy. It keeps GEMINI_API_KEY on the server and lets Lyra call Gemini for Writing correction and Speaking feedback.
+
+SETUP (one-time)
+1. Create a Gemini API key in Google AI Studio: https://aistudio.google.com/apikey
+2. Create a Cloudflare account and open Workers & Pages: https://dash.cloudflare.com/
+3. Create a Worker and paste the contents of lyra-ai-worker.js as its code. Deploy it.
+4. In the Worker Settings → Variables and Secrets:
+   - Add a Secret named GEMINI_API_KEY and paste the Gemini key.
+   - Add a plain-text variable named ALLOWED_ORIGIN and set it to the exact origin of your DropHTML Lyra website, e.g. https://your-site.drophtml.run (replace with your actual website origin; no path and no trailing slash).
+   - Deploy the Worker again after adding the settings.
+5. Copy the Worker URL, usually https://worker-name.account-name.workers.dev
+6. Open Lyra → Settings → Lyra AI connection. Paste the Worker URL, tap Save AI connection, then Test connection.
+
+After the Worker is deployed and connected:
+- Writing → Correct asks Gemini to correct the learner's text and explain important errors.
+- Speaking → Check answer asks Gemini for supportive feedback, a natural improved version, praise and a follow-up question.
+
+FREE USE
+Google currently lists a free tier for selected Gemini API models, subject to model availability, rate limits and Google terms. Cloudflare Workers also has a free plan with limits. Free access is not unlimited or guaranteed forever. Check current terms before relying on it.
+
+PRIVACY
+Writing and speaking text submitted for AI feedback is sent to Google Gemini through your Worker. Do not submit passwords or sensitive personal information. The Worker restricts requests to the exact website origin configured in ALLOWED_ORIGIN; this is not a full user-login system, so keep the Worker URL private and monitor usage.
+
+If the Worker URL or website domain changes, update the saved endpoint in Lyra and ALLOWED_ORIGIN in Cloudflare.

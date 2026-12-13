@@ -1,0 +1,10 @@
+{
+  "name": "Lyra – English Adventure",
+  "short_name": "Lyra",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#182b3a",
+  "theme_color": "#182b3a",
+  "description": "Your personal English learning adventure with Lyra.",
+  "icons": []
+}
